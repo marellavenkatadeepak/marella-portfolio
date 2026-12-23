@@ -1,0 +1,37 @@
+import {existsSync} from 'node:fs'
+import {test,expect} from '@playwright/test'
+import {projects} from './app/projects'
+test('navigation, diagrams, all case studies, résumé and theme',async({page},info)=>{
+ const errors:string[]=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto('/')
+ await page.waitForLoadState('networkidle')
+ await page.evaluate(()=>document.fonts.ready)
+ await expect(page.locator('h1')).toContainText('Deepak')
+ await page.screenshot({path:'test-results/'+info.project.name+'.png',fullPage:true})
+ await page.locator('.hero [role=button]').nth(2).press('Enter')
+ await expect(page.locator('.hero [aria-live]')).toHaveText(projects[0].flow[1][1])
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy()
+ await page.getByRole('button',{name:'Toggle theme'}).click()
+ await expect(page.locator('#home')).toHaveClass('night')
+ await page.screenshot({path:'test-results/'+info.project.name+'-dark.png'})
+ await page.getByRole('link',{name:'Work',exact:true}).click()
+ for(const p of projects){
+ await page.locator('.project').filter({hasText:p.name}).click()
+ const dialog=page.getByRole('dialog')
+ await expect(dialog).toBeVisible()
+ await expect(dialog.locator('h2')).toHaveText(p.name)
+ if(existsSync("public/"+p.photo)) await expect.poll(()=>dialog.locator('img').evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+ await dialog.locator('[role=button]').first().press('Enter')
+ await expect(dialog.locator('[aria-live]')).toHaveText(p.flow[3][1])
+ await page.keyboard.press('Escape')
+ }
+ for(const name of ['About','Contact'])await page.getByRole('link',{name,exact:true}).click()
+ if(!existsSync("public/resume.pdf")){await expect(page.getByText("Download résumé")).toHaveCount(0);expect(errors).toEqual([]);return}
+ const download=page.waitForEvent('download')
+ await page.getByText('Download résumé').click()
+ expect((await download).suggestedFilename()).toBe('resume.pdf')
+ expect(errors).toEqual([])
+})
+
+
