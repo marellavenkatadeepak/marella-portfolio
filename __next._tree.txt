@@ -1,0 +1,3 @@
+:HL["/marella-portfolio/_next/static/css/5976f0a0dfe577de.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"IztiE0QqEGWwwEuWqtfzO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
