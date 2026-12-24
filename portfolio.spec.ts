@@ -8,12 +8,16 @@ test('navigation, diagrams, all case studies, résumé and theme',async({page},i
  await page.waitForLoadState('networkidle')
  await page.evaluate(()=>document.fonts.ready)
  await expect(page.locator('h1')).toContainText('Deepak')
+ await expect(page.getByText(/IAMPro/)).toBeVisible()
+ await expect(page.getByRole('link',{name:'Official acceptance entry'})).toHaveAttribute('href',/accepted-papers-data/)
  await page.screenshot({path:'test-results/'+info.project.name+'.png',fullPage:true})
  await page.locator('.hero [role=button]').nth(2).press('Enter')
  await expect(page.locator('.hero [aria-live]')).toHaveText(projects[0].flow[1][1])
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy()
  await page.getByRole('button',{name:'Toggle theme'}).click()
  await expect(page.locator('#home')).toHaveClass('night')
+ await expect(page.getByText(/IAMPro/)).toBeVisible()
+ await expect(page.getByRole('link',{name:'Official acceptance entry'})).toHaveAttribute('href',/accepted-papers-data/)
  await page.screenshot({path:'test-results/'+info.project.name+'-dark.png'})
  await page.getByRole('link',{name:'Work',exact:true}).click()
  for(const p of projects){
@@ -33,5 +37,3 @@ test('navigation, diagrams, all case studies, résumé and theme',async({page},i
  expect((await download).suggestedFilename()).toBe('resume.pdf')
  expect(errors).toEqual([])
 })
-
-

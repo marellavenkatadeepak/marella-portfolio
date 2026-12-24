@@ -56,11 +56,12 @@ export default function Home(){
  {projects.map((p,i)=><button className="project" key={p.name} onClick={()=>show(p)}>
  <span className="mono">0{i+1}</span><strong>{p.name}</strong><span>{p.summary}</span><ArrowUpRight/></button>)}</section>
  <section className="split" id="about"><div><div className="label">02 / About me</div>
- <h2>From the API to the edge case.</h2><p>I’m a third-year BE student in Computer Science and Engineering at BMS Institute of Technology and Management in Bengaluru. I like tracing a problem down to a small, repeatable test, whether it’s a parser skipping a line or a latency detector with too little history.</p></div>
+ <h2>From the API to the edge case.</h2><p>I’m a third-year BE student in Computer Science and Engineering at BMS Institute of Technology and Management in Bengaluru. I like tracing a problem down to a small, repeatable test, whether it’s a parser skipping a line or a latency detector with too little history.</p>
+ <div className="experience"><div className="label">Internship · April – September 2026</div><h3>IEEE Computer Society Bangalore Chapter</h3><p>I completed the six-month Internship and Mentorship Program (IAMPro’26) from 1 April to 30 September 2026.</p></div></div>
  <div className="stack">{[['Languages','Python, C++, TypeScript, Java and SQL'],['Web & APIs','FastAPI, React, Next.js and SQLAlchemy'],['Applied ML','scikit-learn, feature engineering and model inference'],['Delivery','Docker Compose, GitHub Actions, pytest and JUnit']].map(([k,v])=><div key={k}><span className="mono">{k}</span><p>{v}</p></div>)}</div></section>
  <section className="split"><div><div className="label">03 / Open source</div>
  {[['mlpack','Fixed ARFF parsing for blank lines and comments. Added a regression test for matrix dimensions and values.','mlpack/mlpack/pull/4294'],['DataLoom','Resolved conflicts in the environment template and documented local settings.','c2siorg/dataloom/pull/867']].map(([k,v,url])=><a className="pr block" key={k} href={'https://github.com/'+url}><span className="link"><GitMerge/> {k} · Merged #{url.split('/').pop()} <ArrowUpRight/></span><p>{v}</p></a>)}</div>
- <div><div className="label">04 / Research</div><h3>MediChain AI: Post-Quantum Security in Decentralized Health Records</h3><p>Accepted at ICDDS’26. My contributions to the team prototype include the records contract and appointment booking.</p><button className="link" onClick={()=>show(projects.find(p=>p.repo==='medic')!)}>View prototype study <ArrowUpRight/></button></div></section>
+ <div><div className="label">04 / Research</div><h3>MediChain AI: Post-Quantum Security in Decentralized Health Records</h3><p>Second author of four · Accepted at ICDDS 2026.</p><p>Our paper explores how to give clinicians temporary access to health records in an emergency and have that access expire automatically.</p><a className="link" style={{display:'flex',width:'fit-content',marginBottom:16}} href="https://github.com/ieeecsbangalorechapter/icdds/blob/63554f1547be34b39e7989a938b38ea5022c9c9b/data/accepted-papers-data.js#L116-L117">Official acceptance entry <ArrowUpRight/></a><button className="link" onClick={()=>show(projects.find(p=>p.repo==='medic')!)}>View prototype study <ArrowUpRight/></button></div></section>
  <footer id="contact"><div className="label flex gap-2 items-center"><MapPin/> Bengaluru, India</div><h2>Let’s work together.</h2><p>I’m available up to eight hours a day for paid internships in Bengaluru or remote within India.</p>
  <div className="flex flex-wrap gap-6 items-center mt-7"><a className="cta" href={github}>GitHub profile <ArrowUpRight/></a>{linkedIn&&<a className="link" href={linkedIn}>LinkedIn <ArrowUpRight/></a>}{hasResume&&<a className="link" href={resume} download>Download résumé <Download/></a>}</div></footer>
  </main>
@@ -75,5 +76,3 @@ export default function Home(){
  </article></dialog>
  </div></MotionConfig>
 }
-
-

@@ -6,7 +6,7 @@ export type Study={
 export const github='https://github.com/marellavenkatadeepak'
 export const projects:Study[]=[
 {
- name:'TaskForge',repo:'taskforge',category:'Distributed systems',tech:'FastAPI · PostgreSQL · Celery · Redis',photo:'taskforge.jpg',
+ name:'TaskForge',repo:'taskforge',demo:'https://marellavenkatadeepak.github.io/taskforge/',category:'Distributed systems',tech:'FastAPI · PostgreSQL · Celery · Redis',photo:'taskforge.jpg',
  summary:'Distributed jobs with a durable record of each submission and its result.',
  problem:'A database write can succeed while a queue publish fails. Without a recovery path, a job accepted by the API can disappear from the execution pipeline.',
  contribution:'I built the job submission API, a transactional outbox for dispatch, and a pool of Celery workers that persist results for retrieval.',
@@ -47,7 +47,7 @@ export const projects:Study[]=[
  problem:'Clinical appointments and record access require different permissions. The prototype explores how to separate these responsibilities.',
  contribution:'I worked on the MediChainRecords Solidity contract, appointment booking and backend setup documentation.',
  decision:'A local development chain lets the team inspect permission changes. Synthetic records keep prototype testing separate from patient care.',
- result:'Our paper was accepted at ICDDS’26. The prototype has no verified clinical or regulatory certification.',evidence:'pull/1',
+ result:'I am the second of four authors on the paper accepted at ICDDS 2026. It describes emergency access that expires automatically. The prototype has no verified clinical or regulatory certification.',evidence:'blob/main/RESEARCH.md',
  flow:[['Patient','Start a session with synthetic records.'],['Permissions','Use the Solidity contract to manage record access.'],['Care team','Explore the authorized record workflow.'],['Booking','Arrange an appointment in a separate application flow.']]
 },
 {
