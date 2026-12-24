@@ -61,7 +61,7 @@ export default function Home(){
  <section className="split"><div><div className="label">03 / Open source</div>
  {[['mlpack','Fixed ARFF parsing for blank lines and comments. Added a regression test for matrix dimensions and values.','mlpack/mlpack/pull/4294'],['DataLoom','Resolved conflicts in the environment template and documented local settings.','c2siorg/dataloom/pull/867']].map(([k,v,url])=><a className="pr block" key={k} href={'https://github.com/'+url}><span className="link"><GitMerge/> {k} · Merged #{url.split('/').pop()} <ArrowUpRight/></span><p>{v}</p></a>)}</div>
  <div><div className="label">04 / Research</div><h3>MediChain AI: Post-Quantum Security in Decentralized Health Records</h3><p>Accepted at ICDDS’26. My contributions to the team prototype include the records contract and appointment booking.</p><button className="link" onClick={()=>show(projects.find(p=>p.repo==='medic')!)}>View prototype study <ArrowUpRight/></button></div></section>
- <footer id="contact"><div className="label flex gap-2 items-center"><MapPin/> Bengaluru, India</div><h2>Let’s work together.</h2><p>I’m available 3–4 hours daily for paid internships in Bengaluru or remote within India.</p>
+ <footer id="contact"><div className="label flex gap-2 items-center"><MapPin/> Bengaluru, India</div><h2>Let’s work together.</h2><p>I’m available up to eight hours a day for paid internships in Bengaluru or remote within India.</p>
  <div className="flex flex-wrap gap-6 items-center mt-7"><a className="cta" href={github}>GitHub profile <ArrowUpRight/></a>{linkedIn&&<a className="link" href={linkedIn}>LinkedIn <ArrowUpRight/></a>}{hasResume&&<a className="link" href={resume} download>Download résumé <Download/></a>}</div></footer>
  </main>
  <dialog ref={ref} aria-labelledby="study-title" onClick={e=>{if(e.target===ref.current)ref.current.close()}}><article>
@@ -75,4 +75,5 @@ export default function Home(){
  </article></dialog>
  </div></MotionConfig>
 }
+
 
