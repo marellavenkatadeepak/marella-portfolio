@@ -11,7 +11,7 @@ export const projects:Study[]=[
  problem:'A database write can succeed while a queue publish fails. Without a recovery path, a job accepted by the API can disappear from the execution pipeline.',
  contribution:'I built the job submission API, a transactional outbox for dispatch, and a pool of Celery workers that persist results for retrieval.',
  decision:'PostgreSQL owns job state. Redis carries messages to the workers. The outbox lets dispatch retry after a broker outage, so the worker must tolerate duplicate deliveries.',
- result:'In a local Docker run, three Celery workers completed all 100 text analysis jobs. This verifies a small distributed workload under local conditions.',evidence:'blob/main/BENCHMARKS.md',
+ result:'In a local Docker run, three Celery workers completed all 100 text analysis jobs. I also deployed a single worker on Render with Neon PostgreSQL and verified a four-step workflow over HTTPS.',evidence:'blob/main/BENCHMARKS.md',
  flow:[['FastAPI','Accept a validated job and return its identifier.'],['Postgres','Commit the job and its dispatch record together.'],['Redis','Deliver queued work to the Celery pool.'],['Workers','Run a registered handler and save the result in PostgreSQL.']]
 },
 {

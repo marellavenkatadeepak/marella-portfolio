@@ -13,3 +13,5 @@ public/*.jpg
 public/*.png
 public/resume.pdf
 .github/workflows/pages.yml
+
+!public/medichain-preview.png
