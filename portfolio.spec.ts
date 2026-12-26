@@ -50,3 +50,12 @@ test('navigation, diagrams, all case studies, résumé and theme',async({page},i
  expect((await download).suggestedFilename()).toBe('resume.pdf')
  expect(errors).toEqual([])
 })
+
+test('project artwork and return link work with reduced motion',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto('/')
+ await expect(page.locator('.cover svg')).toHaveCount(projects.length)
+ await expect(page.locator('.cover svg').first()).toHaveCSS('transition-duration','0s')
+ await page.getByRole('link',{name:'Back to top'}).click()
+ await expect(page.locator('header')).toBeInViewport()
+})

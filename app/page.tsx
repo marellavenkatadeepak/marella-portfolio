@@ -33,6 +33,25 @@ function Research(){
  </section>
 }
 
+// Each cover uses the project's subject as a geometric motif.
+function Cover({index}:{index:number}){
+ const layers=Array.from({length:14},(_,i)=>i)
+ return <span className="cover" aria-hidden="true">
+ <span className="mono">FIG. 0{index+1}</span>
+ <svg viewBox="0 0 420 144" fill="none" stroke="currentColor" strokeWidth="2">
+ {layers.map(i=>{
+   switch(index){
+     case 0:return <path key={i} transform={`translate(0 ${i*6})`} d="M110 33 210 -9 310 33 210 75Z"/>
+     case 1:return <path key={i} transform={`translate(${i*5} 0)`} d="M134 12 72 72 134 132 M201 3 153 141 M222 12 284 72 222 132"/>
+     case 2:return <ellipse key={i} cx="210" cy="72" rx="105" ry="38" transform={`rotate(${i*13} 210 72)`}/>
+     case 3:return <path key={i} transform={`translate(0 ${i*4})`} d="M-10 48H96Q112 48 132 25T160 47L189 116 228 -32 251 68Q260 90 285 48T330 48H430"/>
+     case 4:return <rect key={i} width="122" height="80" rx="36" transform={`translate(${78+i*7} ${45-i*2}) rotate(-29 61 40)`}/>
+     default:return <path key={i} transform={`translate(${i*12} 0)`} d="M95 12 155 72 95 132"/>
+   }
+ })}
+ </svg></span>
+}
+
 function Diagram({project}:{project:Study}){
  const [active,select]=useState(0)
  return <div className="diagram">
@@ -77,8 +96,8 @@ export default function Home(){
  </section>
  <Research/>
  <section id="work"><div className="section-head"><h2>Selected work</h2><span className="mono">06 case studies</span></div><div className="work-grid">
- {projects.map((p,i)=>{const Icon=symbols[i];return <button className="project" key={p.name} onClick={()=>show(p)}>
- <span className="project-top"><Icon/><small className="mono">{p.category}</small><ArrowUpRight/></span><strong>{p.name}</strong><span>{p.summary}</span><span className="tech">{p.tech}</span></button>})}</div></section>
+ {projects.map((p,i)=>{const Icon=symbols[i];return <button className="project" data-kind={p.repo} key={p.name} onClick={()=>show(p)}>
+ <Cover index={i}/><span className="project-top"><Icon/><small className="mono">{p.category}</small><ArrowUpRight/></span><strong>{p.name}</strong><span className="summary">{p.summary}</span><span className="tech">{p.tech}</span></button>})}</div></section>
  <section className="split" id="about"><div><div className="label">About me</div>
  <h2>From the API to the edge case.</h2><p>I’m a third-year BE student in Computer Science and Engineering at BMS Institute of Technology and Management in Bengaluru. I like tracing a problem down to a small, repeatable test, whether it’s a parser skipping a line or a latency detector with too little history.</p>
  <div className="experience"><div className="label">Internship · April – September 2026</div><h3>IEEE Computer Society Bangalore Chapter</h3><p>I completed the six-month Internship and Mentorship Program (IAMPro’26) from 1 April to 30 September 2026.</p></div></div>
@@ -87,7 +106,7 @@ export default function Home(){
  {[['mlpack','Fixed ARFF parsing for blank lines and comments. Added a regression test for matrix dimensions and values.','mlpack/mlpack/pull/4294'],['DataLoom','Resolved conflicts in the environment template and documented local settings.','c2siorg/dataloom/pull/867']].map(([k,v,url])=><a className="pr block" key={k} href={'https://github.com/'+url}><span className="link"><GitMerge/> {k} · Merged #{url.split('/').pop()} <ArrowUpRight/></span><p>{v}</p></a>)}</div>
  </section>
  <footer id="contact"><div className="label flex gap-2 items-center"><MapPin/> Bengaluru, India</div><h2>Let’s work together.</h2><p>I’m available up to eight hours a day for paid internships in Bengaluru or remote within India.</p>
- <div className="flex flex-wrap gap-6 items-center mt-7"><a className="cta" href={github}>GitHub profile <ArrowUpRight/></a>{linkedIn&&<a className="link" href={linkedIn}>LinkedIn <ArrowUpRight/></a>}{hasResume&&<a className="link" href={resume} download>Download résumé <Download/></a>}</div></footer>
+ <div className="flex flex-wrap gap-6 items-center mt-7"><a className="cta" href={github}>GitHub profile <ArrowUpRight/></a>{linkedIn&&<a className="link" href={linkedIn}>LinkedIn <ArrowUpRight/></a>}{hasResume&&<a className="link" href={resume} download>Download résumé <Download/></a>}</div><a className="signature" href="#home" aria-label="Back to top"><span>Deepak.</span><ArrowUpRight/></a></footer>
  </main>
  <dialog ref={ref} aria-labelledby="study-title" onClick={e=>{if(e.target===ref.current)ref.current.close()}}><article>
  <div className="flex items-center justify-between"><span className="mono">{study.category}</span><button onClick={()=>ref.current?.close()} aria-label="Close case study"><X/></button></div>
