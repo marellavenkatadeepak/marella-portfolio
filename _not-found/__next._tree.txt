@@ -1,4 +1,4 @@
 :HL["/marella-portfolio/_next/static/css/8308ba50d83c6d4f.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"rCw8Uyqjo7Lxq_m-L7_P-","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"BqTwSn9pvZtbQAs4rtjnh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
