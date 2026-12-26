@@ -8,6 +8,7 @@ test('navigation, diagrams, all case studies, résumé and theme',async({page},i
  await page.waitForLoadState('networkidle')
  await page.evaluate(()=>document.fonts.ready)
  await expect(page.locator('h1')).toContainText('Deepak')
+ await expect(page.getByRole('link',{name:'LinkedIn',exact:true})).toHaveAttribute('href','https://www.linkedin.com/in/marella-venkata-deepak-2173a0357/')
  await expect(page.getByText(/IAMPro/)).toBeVisible()
  await expect(page.getByRole('link',{name:'Verify acceptance'})).toHaveAttribute('href',/ieeecsbangalorechapter[.]github[.]io[/]icdds[/]accepted-papers[.]html$/)
  await expect(page.locator('#research a[href*="github.com"]')).toHaveCount(0)

@@ -16,7 +16,7 @@ Tests serve the export only on loopback. Set PW_CHANNEL to chrome to use an inst
 
 ## Publishing
 
-Use a clean checkout with no local assets. Test a root export, then rebuild with NEXT_PUBLIC_BASE_PATH set to /marella-portfolio. Add .nojekyll and publish the out directory on the gh-pages branch. For a custom domain use an empty path. Set NEXT_PUBLIC_LINKEDIN to a confirmed public profile URL at build time to display the optional link.
+Use a clean checkout with no local assets. Test a root export, then rebuild with NEXT_PUBLIC_BASE_PATH set to /marella-portfolio. Add .nojekyll and publish the out directory on the gh-pages branch. For a custom domain use an empty path. The footer uses the owner’s verified LinkedIn URL in app/page.tsx. Update portfolio.spec.ts when changing that URL.
 
 ## Updating the evidence
 

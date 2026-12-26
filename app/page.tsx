@@ -5,7 +5,7 @@ import {ArrowUpRight,ArrowDown,Sun,Moon,Download,X,ArrowRight,GitMerge,MapPin,Fi
 import {projects,github,Study} from './projects'
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH || ''
-const linkedIn=process.env.NEXT_PUBLIC_LINKEDIN
+const linkedIn='https://www.linkedin.com/in/marella-venkata-deepak-2173a0357/'
 const hasResume=process.env.NEXT_PUBLIC_HAS_RESUME==='true'
 const hasImages=process.env.NEXT_PUBLIC_HAS_IMAGES==='true'
 const resume=base+'/resume.pdf'
