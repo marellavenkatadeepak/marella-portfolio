@@ -114,3 +114,19 @@ header{height:70px}
  .project:is(:hover,:focus-visible) .cover:after,.signature:is(:hover,:focus-visible):after{transform:translateX(25%)}
  .signature:is(:hover,:focus-visible) svg{transform:translateY(-8%) rotate(-45deg)}
 }
+
+
+.showcase{min-width:0}
+.systems{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;margin-top:12px;border-radius:18px;background:color-mix(in srgb,currentColor 6%,transparent)}
+.systems button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:13px;font-size:13px;font-weight:600}
+.systems button:hover{background:#829eff33}
+.systems button[aria-pressed=true]{background:#20367c;color:#fff;box-shadow:0 3px 9px #13244c33}
+.night .systems button[aria-pressed=true]{background:#84f8d8;color:#111b44}
+.legend button,nav button{min-width:44px;min-height:44px;display:grid;place-items:center}
+@media(max-width:1150px){.systems{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+ .systems button{transition:background .18s,color .18s,transform .16s}
+ .systems button:active{transform:scale(.96)}
+ .showcase .diagram>svg{animation:enter-system .24s ease-out}
+ @keyframes enter-system{from{opacity:.45;transform:translateY(5px)}}
+}

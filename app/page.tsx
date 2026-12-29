@@ -74,6 +74,7 @@ function Diagram({project}:{project:Study}){
  </div>
 }
 export default function Home(){
+ const [featured,setFeatured]=useState(projects[0])
  const [night,toggle]=useState(false)
  const ref=useRef<HTMLDialogElement>(null)
  const [study,open]=useState<Study>(projects[0])
@@ -92,7 +93,15 @@ export default function Home(){
  <p>I build systems that explain what happened, from AI code reviews to distributed job queues.</p>
  <div className="flex gap-5 items-center mt-8 flex-wrap"><a href="#work" className="cta">Explore work <ArrowDown/></a><a href="#research" className="link">My research <BookOpen/></a>{hasResume&&<a href={resume} download className="link">Résumé <Download/></a>}</div>
  </motion.div>
- <Diagram project={projects[0]}/>
+ <div className="showcase">
+ <Diagram key={featured.repo} project={featured}/>
+ <div className="systems" role="group" aria-label="Explore a system">
+ {projects.slice(0,4).map((project,i)=>{
+   const Icon=symbols[i]
+   return <button key={project.repo} aria-pressed={featured===project} onClick={()=>setFeatured(project)}><Icon size={17}/>{project.name}</button>
+ })}
+ </div>
+ </div>
  </section>
  <Research/>
  <section id="work"><div className="section-head"><h2>Selected work</h2><span className="mono">06 case studies</span></div><div className="work-grid">
