@@ -1,22 +1,21 @@
-import {existsSync} from 'node:fs'
+const base=process.env.NEXT_PUBLIC_BASE_PATH||''
 import {test,expect} from '@playwright/test'
 import {projects} from './app/projects'
 test('navigation, diagrams, all case studies, résumé and theme',async({page},info)=>{
  const errors:string[]=[]
  page.on('pageerror',e=>errors.push(e.message))
- await page.goto('/')
+ await page.goto('./')
  await page.waitForLoadState('networkidle')
  await page.evaluate(()=>document.fonts.ready)
  await expect(page.locator('h1')).toContainText('Deepak')
- await expect(page.getByRole('link',{name:'LinkedIn',exact:true})).toHaveAttribute('href','https://www.linkedin.com/in/marella-venkata-deepak-2173a0357/')
  await expect(page.getByText(/IAMPro/)).toBeVisible()
  await expect(page.getByRole('link',{name:'Verify acceptance'})).toHaveAttribute('href',/ieeecsbangalorechapter[.]github[.]io[/]icdds[/]accepted-papers[.]html$/)
  await expect(page.locator('#research a[href*="github.com"]')).toHaveCount(0)
- await expect(page.locator('#research .cta')).toHaveAttribute('href','/medichain-ai.pdf')
+ await expect(page.locator('#research .cta')).toHaveAttribute('href',base+'/medichain-ai.pdf')
  await page.getByRole('link',{name:'Research',exact:true}).click()
  await expect(page.locator('#research')).toBeInViewport()
  await expect.poll(()=>page.locator('.paper img').evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(800)
- const response = await page.request.get('/medichain-ai.pdf')
+ const response = await page.request.get(base+'/medichain-ai.pdf')
  expect(response.status()).toEqual(200)
  expect((await response.body()).subarray(0,4).toString()).toBe('%PDF')
  await page.locator('.brand').click()
@@ -34,18 +33,20 @@ test('navigation, diagrams, all case studies, résumé and theme',async({page},i
  await page.locator('.project').filter({hasText:p.name}).click()
  const dialog=page.getByRole('dialog')
  await expect(dialog).toBeVisible()
+ await expect(page).toHaveURL(new RegExp('#project-'+p.repo+'$'))
+ await expect(dialog.getByText('Copy link')).toBeVisible()
  await expect(dialog.locator('h2')).toHaveText(p.name)
  if(p.repo==='medic'){
   await expect(dialog.locator('a[href*="github.com"]')).toHaveCount(0)
   await expect(dialog.getByRole('link',{name:'Verify acceptance'})).toHaveAttribute('href',/accepted-papers[.]html$/)
  }
- if(existsSync("public/"+p.photo)) await expect.poll(()=>dialog.locator('img').evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+ if(!p.photo) await expect(dialog.locator('img')).toHaveCount(0)
+ else await expect.poll(()=>dialog.locator('img').evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
  await dialog.locator('[role=button]').first().press('Enter')
- await expect(dialog.locator('[aria-live]')).toHaveText(p.flow[3][1])
+ await expect(dialog.locator('.legend [aria-live]')).toHaveText(p.flow[3][1])
  await page.keyboard.press('Escape')
  }
  for(const name of ['About','Contact'])await page.getByRole('link',{name,exact:true}).click()
- if(!existsSync("public/resume.pdf")){await expect(page.getByText("Download résumé")).toHaveCount(0);expect(errors).toEqual([]);return}
  const download=page.waitForEvent('download')
  await page.getByText('Download résumé').click()
  expect((await download).suggestedFilename()).toBe('resume.pdf')
@@ -54,9 +55,25 @@ test('navigation, diagrams, all case studies, résumé and theme',async({page},i
 
 test('project artwork and return link work with reduced motion',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'})
- await page.goto('/')
+ await page.goto('./')
  await expect(page.locator('.cover svg')).toHaveCount(projects.length)
  await expect(page.locator('.cover svg').first()).toHaveCSS('transition-duration','0s')
  await page.getByRole('link',{name:'Back to top'}).click()
  await expect(page.locator('header')).toBeInViewport()
+})
+
+test('shared project URL and public downloads',async({page})=>{
+ await page.goto('./#project-sentinel')
+ const d=page.getByRole('dialog')
+ await expect(d).toBeVisible()
+ await expect(d.locator('h2')).toHaveText('Sentinel')
+ await expect(d.locator('table')).toContainText('818')
+ await d.getByLabel('Close case study').click()
+ await expect(page).toHaveURL(/#work$/)
+ await expect(page.locator('a[href^="mailto:"]')).toHaveCount(2)
+ await expect(page.locator('a[download]')).toHaveCount(2)
+ const response=await page.request.get(base+'/resume.pdf')
+ expect(response.status()).toBe(200)
+ expect((await response.body()).subarray(0,4).toString()).toBe('%PDF')
+ await expect(page.locator('#opensource .pr')).toHaveCount(4)
 })

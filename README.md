@@ -1,29 +1,28 @@
-# Marella Venkata Deepak
+# Venkata Deepak Marella · Engineering portfolio
 
-A static engineering portfolio with keyboard-accessible system diagrams and project studies. Built with Next.js App Router, TypeScript, Tailwind CSS and Motion. Manrope and IBM Plex Mono are served locally.
+[Live portfolio](https://marellavenkatadeepak.github.io/marella-portfolio/) · [Public résumé](public/resume.pdf) · [Case study data](app/projects.ts)
 
-## Local development
+Explore a [worker recovery drill](https://marellavenkatadeepak.github.io/marella-portfolio/#project-taskforge), trace a code review when AI is unavailable, or inspect the [Sentinel confusion matrix](https://marellavenkatadeepak.github.io/marella-portfolio/#project-sentinel). Open a project and choose **Copy link** to share its case study.
 
-Use Node.js 24 and Python 3. Run `npm ci` and `npm run dev`. For a production export and Playwright checks run
+![TaskForge browser sandbox](public/taskforge.jpg)
 
-```sh
-npx playwright install chromium
+## Run locally
+
+With Node.js 22 and Python 3 on PATH, run `npm ci` and `npm run dev`. Open http://localhost:3000. The site uses Next.js static export, TypeScript and locally bundled fonts.
+
+## Check the GitHub Pages build
+
+Run in PowerShell from the repository root. Use an installed Chrome browser or omit PW_CHANNEL and install Chromium with `npx playwright install chromium`.
+
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH = '/marella-portfolio'
+$env:PW_CHANNEL = 'chrome'
 npm run build
 npm test
 ```
 
-Tests serve the export only on loopback. Set PW_CHANNEL to chrome to use an installed Chrome browser. The desktop and mobile suites check every case study, screenshots, diagram controls, the theme switch, navigation and PDF download.
+The tests serve **out/** on loopback, exercise mobile and desktop navigation, open shared links, check the two PDF responses and load each configured image. Publish the contents of **out/** at the root of **gh-pages**, retaining **.nojekyll**. Leave the base path unset for a root deployment.
 
-## Publishing
+## Updating evidence
 
-Use a clean checkout with no local assets. Test a root export, then rebuild with NEXT_PUBLIC_BASE_PATH set to /marella-portfolio. Add .nojekyll and publish the out directory on the gh-pages branch. For a custom domain use an empty path. The footer uses the owner’s verified LinkedIn URL in app/page.tsx. Update portfolio.spec.ts when changing that URL.
-
-## Updating the evidence
-
-Edit app/projects.ts. Keep project captures under public and link the specific PR or test evidence. CodeLens, CloudPulse and Sentinel images show the public entry screens. The MediChain image comes from the team repository’s screenshots directory. QuantWarden shows my documentation branch. Research status reflects acceptance only. The public source omits binary captures and résumé files. Their controls appear only when those files exist locally at build time. Keep them out of public deployments without explicit permission.
-
-
-
-## Research
-
-The research section links to the [ICDDS accepted papers website](https://ieeecsbangalorechapter.github.io/icdds/accepted-papers.html). Search for MediChain AI. The author-approved public manuscript and first-page preview omit all four email addresses. The original manuscript, internship certificate and résumé stay outside the published build.
+Edit the study descriptions, links and diagram labels in [projects.ts](app/projects.ts). Set photo to an empty string for a text-only case study. Store images in public and describe any simulated data in the caption. Check the public PDF for private contact details before replacing it.

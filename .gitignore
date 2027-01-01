@@ -15,3 +15,10 @@ public/resume.pdf
 .github/workflows/pages.yml
 
 !public/medichain-preview.png
+
+!public/resume.pdf
+!public/cloudpulse.jpg
+!public/codelens.jpg
+!public/sentinel.jpg
+!public/taskforge.jpg
+!public/medic.png

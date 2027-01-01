@@ -1,13 +1,11 @@
 'use client'
 import {useState,useEffect,useRef} from 'react'
 import {motion,MotionConfig} from 'motion/react'
-import {ArrowUpRight,ArrowDown,Sun,Moon,Download,X,ArrowRight,GitMerge,MapPin,FileText,BookOpen,Layers,CodeXml,ShieldCheck,Activity,HeartPulse,Terminal,Check,ChevronRight} from 'lucide-react'
+import {ArrowUpRight,Mail,Sun,Moon,Download,X,ArrowRight,GitMerge,MapPin,FileText,BookOpen,Layers,CodeXml,ShieldCheck,Activity,HeartPulse,Terminal,Check,ChevronRight} from 'lucide-react'
 import {projects,github,Study} from './projects'
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH || ''
-const linkedIn='https://www.linkedin.com/in/marella-venkata-deepak-2173a0357/'
-const hasResume=process.env.NEXT_PUBLIC_HAS_RESUME==='true'
-const hasImages=process.env.NEXT_PUBLIC_HAS_IMAGES==='true'
+const email='1788226.marellavenkatadeepak@gmail.com'
 const resume=base+'/resume.pdf'
 
 const conference='https://ieeecsbangalorechapter.github.io/icdds/accepted-papers.html'
@@ -79,19 +77,43 @@ export default function Home(){
  const ref=useRef<HTMLDialogElement>(null)
  const [study,open]=useState<Study>(projects[0])
  useEffect(()=>toggle(localStorage.theme==='dark'),[])
- function show(p:Study){open(p);ref.current?.showModal();ref.current?.scrollTo(0,0)}
+ const [copied,setCopied]=useState(false)
+ useEffect(()=>{
+  const sync=()=>{
+   const target=projects.find(p=>location.hash==='#project-'+p.repo)
+   setCopied(false)
+   if(!target){ref.current?.close();return}
+   open(target)
+   if(!ref.current?.open)ref.current?.showModal()
+   ref.current?.scrollTo(0,0)
+  }
+  sync()
+  window.addEventListener('hashchange',sync)
+  return ()=>window.removeEventListener('hashchange',sync)
+ },[])
+ function show(p:Study){location.hash='project-'+p.repo}
+ function dismissed(){
+  if(location.hash.startsWith('#project-')){
+   history.replaceState(null,'','#work')
+   document.getElementById('work')?.scrollIntoView()
+  }
+ }
+ async function share(){
+  try{await navigator.clipboard.writeText(location.href);setCopied(true)}
+  catch{window.prompt('Copy this project link',location.href)}
+ }
  return <MotionConfig reducedMotion="user"><div className={night?'night':''} id="home">
  <header className="flex items-center justify-between">
- <a href="#home" className="brand flex items-center gap-3"><img src={base+'/mark.svg'} alt="" width="34"/>MVD</a>
- <nav className="flex items-center gap-6"><a href="#research">Research</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button aria-label="Toggle theme" onClick={()=>{localStorage.theme=night?'light':'dark';toggle(!night)}}>{night?<Sun/>:<Moon/>}</button></nav>
+ <a href="#home" className="brand flex items-center gap-3"><img src={base+'/mark.svg'} alt="" width="34"/>VDM</a>
+ <nav className="flex items-center gap-6"><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a><button aria-label="Toggle theme" onClick={()=>{localStorage.theme=night?'light':'dark';toggle(!night)}}>{night?<Sun/>:<Moon/>}</button></nav>
  </header>
  <main>
  <section className="hero">
  <motion.div initial={{y:10}} animate={{y:0}} transition={{duration:.45}}>
- <div className="mono flex items-center gap-3"><i/> Available for internships · Bengaluru</div>
- <h1>Marella<br/>Venkata <br/><em>Deepak.</em></h1>
- <p>I build systems that explain what happened, from AI code reviews to distributed job queues.</p>
- <div className="flex gap-5 items-center mt-8 flex-wrap"><a href="#work" className="cta">Explore work <ArrowDown/></a><a href="#research" className="link">My research <BookOpen/></a>{hasResume&&<a href={resume} download className="link">Résumé <Download/></a>}</div>
+ <div className="mono flex items-center gap-3"><i/> Remote internships · Available now</div>
+ <h1>Venkata<br/>Deepak<br/><em>Marella.</em></h1>
+ <p>I build backend services and AI tools that keep working when a worker stops or a model goes offline.</p>
+ <div className="flex gap-5 items-center mt-8 flex-wrap"><a className="cta" href={projects[0].demo}>Try TaskForge <ArrowUpRight/></a><a className="link" href={resume} download>Résumé <Download/></a><a className="link" href={'mailto:'+email}>Email me <Mail/></a></div>
  </motion.div>
  <div className="showcase">
  <Diagram key={featured.repo} project={featured}/>
@@ -103,28 +125,31 @@ export default function Home(){
  </div>
  </div>
  </section>
- <Research/>
- <section id="work"><div className="section-head"><h2>Selected work</h2><span className="mono">06 case studies</span></div><div className="work-grid">
+
+ <section id="work"><div className="section-head"><h2>Selected work</h2><span className="mono">{String(projects.length).padStart(2,'0')} case studies</span></div><div className="work-grid">
  {projects.map((p,i)=>{const Icon=symbols[i];return <button className="project" data-kind={p.repo} key={p.name} onClick={()=>show(p)}>
  <Cover index={i}/><span className="project-top"><Icon/><small className="mono">{p.category}</small><ArrowUpRight/></span><strong>{p.name}</strong><span className="summary">{p.summary}</span><span className="tech">{p.tech}</span></button>})}</div></section>
  <section className="split" id="about"><div><div className="label">About me</div>
- <h2>From the API to the edge case.</h2><p>I’m a third-year BE student in Computer Science and Engineering at BMS Institute of Technology and Management in Bengaluru. I like tracing a problem down to a small, repeatable test, whether it’s a parser skipping a line or a latency detector with too little history.</p>
+ <h2>Backend and applied AI.</h2><p>I’m a third-year BE student in Computer Science and Engineering at BMS Institute of Technology and Management in Bengaluru, with a CGPA of 8.98. I like tracing a problem down to a small, repeatable test, whether it’s a parser skipping a line or a latency detector with too little history.</p>
  <div className="experience"><div className="label">Internship · April – September 2026</div><h3>IEEE Computer Society Bangalore Chapter</h3><p>I completed the six-month Internship and Mentorship Program (IAMPro’26) from 1 April to 30 September 2026.</p></div></div>
  <div className="stack">{[['Languages','Python, C++, TypeScript, Java and SQL'],['Web & APIs','FastAPI, React, Next.js and SQLAlchemy'],['Applied ML','scikit-learn, feature engineering and model inference'],['Delivery','Docker Compose, GitHub Actions, pytest and JUnit']].map(([k,v])=><div key={k}><span className="mono">{k}</span><p>{v}</p></div>)}</div></section>
  <section className="split" id="opensource"><div><div className="label">Open source</div><h2>Merged contributions</h2></div><div>
- {[['mlpack','Fixed ARFF parsing for blank lines and comments. Added a regression test for matrix dimensions and values.','mlpack/mlpack/pull/4294'],['DataLoom','Resolved conflicts in the environment template and documented local settings.','c2siorg/dataloom/pull/867']].map(([k,v,url])=><a className="pr block" key={k} href={'https://github.com/'+url}><span className="link"><GitMerge/> {k} · Merged #{url.split('/').pop()} <ArrowUpRight/></span><p>{v}</p></a>)}</div>
+ {[['mlpack','Fixed ARFF parsing for blank lines and comments. Added a regression test for matrix dimensions and values.','mlpack/mlpack/pull/4294'],['TensorMap','Prevented infinite values from distorting mean and median imputation. Checked six invalid inputs and three controls.','c2siorg/tensormap/pull/961'],['ImageLab','Preserved transparency across four OpenCV filters and matched that behavior in Python exports.','c2siorg/imagelab/pull/722'],['DataLoom','Resolved conflicts in the environment template and documented local settings.','c2siorg/dataloom/pull/867']].map(([k,v,url])=><a className="pr block" key={k} href={'https://github.com/'+url}><span className="link"><GitMerge/> {k} · Merged #{url.split('/').pop()} <ArrowUpRight/></span><p>{v}</p></a>)}</div>
  </section>
- <footer id="contact"><div className="label flex gap-2 items-center"><MapPin/> Bengaluru, India</div><h2>Let’s work together.</h2><p>I’m available up to eight hours a day for paid internships in Bengaluru or remote within India.</p>
- <div className="flex flex-wrap gap-6 items-center mt-7"><a className="cta" href={github}>GitHub profile <ArrowUpRight/></a>{linkedIn&&<a className="link" href={linkedIn}>LinkedIn <ArrowUpRight/></a>}{hasResume&&<a className="link" href={resume} download>Download résumé <Download/></a>}</div><a className="signature" href="#home" aria-label="Back to top"><span>Deepak.</span><ArrowUpRight/></a></footer>
+ <Research/>
+ <footer id="contact"><div className="label flex gap-2 items-center"><MapPin/> Bengaluru, India</div><h2>Let’s work together.</h2><p>I can start immediately and work six or more hours a day. I’m looking for a paid, fully remote internship from India with flexible hours around classes.</p>
+ <div className="flex flex-wrap gap-6 items-center mt-7"><a className="cta email" href={'mailto:'+email}>{email} <Mail/></a><a className="link" href={github}>GitHub <ArrowUpRight/></a><a className="link" href={resume} download>Download résumé <Download/></a></div><a className="signature" href="#home" aria-label="Back to top"><span>Venkata Deepak Marella</span><ArrowUpRight/></a></footer>
  </main>
- <dialog ref={ref} aria-labelledby="study-title" onClick={e=>{if(e.target===ref.current)ref.current.close()}}><article>
+ <dialog ref={ref} onClose={dismissed} aria-labelledby="study-title" onClick={e=>{if(e.target===ref.current)ref.current.close()}}><article>
  <div className="flex items-center justify-between"><span className="mono">{study.category}</span><button onClick={()=>ref.current?.close()} aria-label="Close case study"><X/></button></div>
  <h2 id="study-title">{study.name}</h2><p>{study.tech}</p>
- <div className="flex gap-5 my-6 flex-wrap">{study.repo==='medic'?<a className="link" href={paper} target="_blank" rel="noopener"><FileText/> Read manuscript <ArrowUpRight/></a>:<a className="link" href={github+'/'+study.repo}>Repository <ArrowUpRight/></a>}{study.repo==='taskforge'&&<a className="link" href="https://taskforge-mvd.onrender.com/docs">Live API <ArrowUpRight/></a>}{study.demo&&<a className="link" href={study.demo}>Live demo <ArrowUpRight/></a>}</div>
- {hasImages&&<a href={base+'/'+study.photo}><img width="100%" src={base+'/'+study.photo} alt={study.name+(study.repo==='quantwarden'?' documentation':' interface')}/></a>}
+ <div className="flex gap-5 my-6 flex-wrap">{study.repo==='medic'?<a className="link" href={paper} target="_blank" rel="noopener"><FileText/> Read manuscript <ArrowUpRight/></a>:<a className="link" href={github+'/'+study.repo}>Repository <ArrowUpRight/></a>}{study.repo==='taskforge'&&<a className="link" href="https://taskforge-mvd.onrender.com/docs">Live API <ArrowUpRight/></a>}{study.demo&&<a className="link" href={study.demo}>Live demo <ArrowUpRight/></a>}<button className="link" onClick={share} aria-live="polite">{copied?'Link copied':'Copy link'}</button></div>
+ {study.photo && <figure><a href={base+'/'+study.photo}><img width="100%" src={base+'/'+study.photo} alt={study.name+' interface'}/></a><figcaption>{study.caption}</figcaption></figure>}
  <h3>Problem</h3><p>{study.problem}</p><h3>My contribution</h3><p>{study.contribution}</p>
  <h3>Engineering decisions</h3><p>{study.decision}</p><Diagram key={study.repo} project={study}/>
- <h3>Evidence</h3><p>{study.result}</p>{study.repo==='medic'?<div className="actions"><a className="cta" href={paper} target="_blank" rel="noopener">Read full paper <ArrowUpRight/></a><a className="link" href={conference} target="_blank" rel="noopener">Verify acceptance <ArrowUpRight/></a></div>:<a className="link" href={github+'/'+study.repo+'/'+study.evidence}>Review evidence <ArrowRight/></a>}
+ <h3>Evidence</h3><p>{study.result}</p>
+ {study.repo==='taskforge'&&<figure className="bench"><figcaption>Local throughput · short text jobs per second</figcaption>{[53.46,79.93,79.44].map((v,i)=><div key={v}><span>{[1,3,5][i]} {i?'workers':'worker'}</span><span className="bar" style={{width:v/80*100+'%'}}/><b>{v}</b></div>)}</figure>}
+ {study.repo==='sentinel'&&<table className="matrix"><caption>URL classifier · 2,211 held-out examples</caption><thead><tr><th>Actual</th><th>Flagged</th><th>Cleared</th></tr></thead><tbody><tr><th>Phishing</th><td>818</td><td>162</td></tr><tr><th>Legitimate</th><td>401</td><td>830</td></tr></tbody></table>}{study.repo==='medic'?<div className="actions"><a className="cta" href={paper} target="_blank" rel="noopener">Read full paper <ArrowUpRight/></a><a className="link" href={conference} target="_blank" rel="noopener">Verify acceptance <ArrowUpRight/></a></div>:<a className="link" href={github+'/'+study.repo+'/'+study.evidence}>Review evidence <ArrowRight/></a>}
  </article></dialog>
  </div></MotionConfig>
 }

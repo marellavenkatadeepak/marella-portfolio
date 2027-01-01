@@ -130,3 +130,14 @@ header{height:70px}
  .showcase .diagram>svg{animation:enter-system .24s ease-out}
  @keyframes enter-system{from{opacity:.45;transform:translateY(5px)}}
 }
+
+figure img{height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption,.matrix caption{font-size:14px;line-height:1.55;color:var(--muted);margin:10px 0;text-align:left}
+.bench,.matrix{margin:16px 0 24px;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.bench div{display:grid;grid-template-columns:80px 1fr 48px;gap:8px;align-items:center;padding:5px 0}
+.bar{height:12px;background:var(--accent);border-radius:0 5px 5px 0}
+.matrix td,.matrix th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+.matrix th{color:var(--accent)}
+.email{overflow-wrap:anywhere;max-width:100%}
+footer .signature span{font-size:clamp(17px,3vw,32px);letter-spacing:-.04em}
+@media(max-width:460px){.email{font-size:13px;padding:12px}.hero .mono{font-size:10px}.brand{font-size:0;gap:0}.hero .cta{padding:12px}.hero .link{font-size:14px}}
