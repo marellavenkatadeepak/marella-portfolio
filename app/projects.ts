@@ -11,7 +11,7 @@ export const projects:Study[]=[
  problem:'A database write can succeed while a queue publish fails. Without a recovery path, a job accepted by the API can disappear from the execution pipeline.',
  contribution:'I built the job submission API, a transactional outbox for dispatch, and a pool of Celery workers that persist results for retrieval.',
  decision:'PostgreSQL owns job state. Redis carries messages to the workers. The outbox lets dispatch retry after a broker outage, so the worker must tolerate duplicate deliveries.',
- result:'In an earlier local Docker build, each configuration finished 1,000 jobs in one trial. Throughput leveled off at three worker containers. In a separate failure drill, another worker finished an interrupted job 29 seconds after the stop command.',evidence:'blob/main/BENCHMARKS.md',
+ result:'All 9,000 jobs finished in nine local Docker trials with the current scheduler. Five containers led at 66.48 jobs/s. Three were slower than one on throughput despite lower p95 latency. The one- and five-worker ranges overlap, so these runs cannot predict hosted capacity.',evidence:'blob/main/BENCHMARKS.md',
  flow:[['FastAPI','Accept a validated job and return its identifier.'],['Postgres','Commit the job and its dispatch record together.'],['Redis','Deliver queued work to the Celery pool.'],['Workers','Run a registered handler and save the result in PostgreSQL.']]
 },
 {
@@ -20,7 +20,7 @@ export const projects:Study[]=[
  problem:'Developers need useful feedback on a pull request even when a model is unavailable. Running submitted code would introduce another source of risk.',
  contribution:'I built the static review flow, connected GitHub pull requests and integrated optional Gemini feedback.',
  decision:'Language-specific Python rules give predictable findings. FastAPI exposes the checks independently so I can test them without a provider key.',
- result:'The fallback test runs without a model key. It checks that users still get a clear explanation when AI is unavailable. I keep this separate from assessing the quality of model suggestions.',evidence:'blob/main/backend/tests/test_ai_review.py',
+ result:'Twelve tests check the missing-key fallback and simulated provider responses, including timeouts and malformed data. They verify that static findings survive. Model accuracy requires a separate evaluation.',evidence:'blob/main/backend/tests/test_ai_review.py',
  flow:[['Source','Paste a snippet or load a GitHub pull request.'],['Rules','Inspect source text without executing it.'],['AI review','Request additional feedback when Gemini is configured.'],['Report','Read the severity and suggested fix for each finding.']]
 },
 {
@@ -29,7 +29,7 @@ export const projects:Study[]=[
  problem:'A single phishing score leaves users guessing which parts of a URL look suspicious.',
  contribution:'I combined a random forest with explicit URL rules, documented training limitations in a model card and added feature encoding tests.',
  decision:'Ten structured features keep inference small. I kept the rule explanations separate because they cannot explain every model decision.',
- result:'The random forest reached 83.47% recall and 67.10% precision on a stratified UCI holdout. It missed 162 phishing examples and flagged 401 legitimate ones, so I present its score as a signal for human review.',evidence:'blob/main/backend/models/metrics.json',
+ result:'The random forest reached 83.47% recall and 67.10% precision on a stratified UCI holdout. It missed 162 phishing examples and flagged 401 legitimate ones, so I present its score as a signal for human review.',evidence:'blob/main/backend/docs/thresholds.md',
  flow:[['URL','Accept a URL for assessment.'],['Features','Encode ten attributes into a fixed input vector.'],['Classifier','Score the vector with a random forest.'],['Signals','Present the risk assessment alongside rule matches.']]
 },
 {

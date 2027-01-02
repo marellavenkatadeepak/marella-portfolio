@@ -93,6 +93,7 @@ export default function Home(){
  },[])
  function show(p:Study){location.hash='project-'+p.repo}
  function dismissed(){
+  ref.current?.querySelector('video')?.pause()
   if(location.hash.startsWith('#project-')){
    history.replaceState(null,'','#work')
    document.getElementById('work')?.scrollIntoView()
@@ -144,12 +145,19 @@ export default function Home(){
  <div className="flex items-center justify-between"><span className="mono">{study.category}</span><button onClick={()=>ref.current?.close()} aria-label="Close case study"><X/></button></div>
  <h2 id="study-title">{study.name}</h2><p>{study.tech}</p>
  <div className="flex gap-5 my-6 flex-wrap">{study.repo==='medic'?<a className="link" href={paper} target="_blank" rel="noopener"><FileText/> Read manuscript <ArrowUpRight/></a>:<a className="link" href={github+'/'+study.repo}>Repository <ArrowUpRight/></a>}{study.repo==='taskforge'&&<a className="link" href="https://taskforge-mvd.onrender.com/docs">Live API <ArrowUpRight/></a>}{study.demo&&<a className="link" href={study.demo}>Live demo <ArrowUpRight/></a>}<button className="link" onClick={share} aria-live="polite">{copied?'Link copied':'Copy link'}</button></div>
- {study.photo && <figure><a href={base+'/'+study.photo}><img width="100%" src={base+'/'+study.photo} alt={study.name+' interface'}/></a><figcaption>{study.caption}</figcaption></figure>}
+ {study.repo==='cloudpulse'&&<figure>
+ <video controls playsInline preload="metadata" aria-label="CloudPulse checkout outage walkthrough" width="1280" height="720" style={{width:'100%',height:'auto',borderRadius:12}} poster={base+'/cloudpulse.jpg'} src={base+'/cloudpulse.mp4'}/>
+ <figcaption>One minute · Silent walkthrough with on-screen text. Synthetic checks, public Git history and a recorded CodeLens response.</figcaption>
+ <a className="link" href={github+'/cloudpulse/blob/main/INCIDENT_WORKBENCH.md'}>Read transcript <ArrowUpRight/></a>
+ </figure>}
+ {study.photo && study.repo!=='cloudpulse' && <figure><a href={base+'/'+study.photo}><img width="100%" src={base+'/'+study.photo} alt={study.name+' interface'}/></a><figcaption>{study.caption}</figcaption></figure>}
  <h3>Problem</h3><p>{study.problem}</p><h3>My contribution</h3><p>{study.contribution}</p>
  <h3>Engineering decisions</h3><p>{study.decision}</p><Diagram key={study.repo} project={study}/>
  <h3>Evidence</h3><p>{study.result}</p>
- {study.repo==='taskforge'&&<figure className="bench"><figcaption>Local throughput · short text jobs per second</figcaption>{[53.46,79.93,79.44].map((v,i)=><div key={v}><span>{[1,3,5][i]} {i?'workers':'worker'}</span><span className="bar" style={{width:v/80*100+'%'}}/><b>{v}</b></div>)}</figure>}
- {study.repo==='sentinel'&&<table className="matrix"><caption>URL classifier · 2,211 held-out examples</caption><thead><tr><th>Actual</th><th>Flagged</th><th>Cleared</th></tr></thead><tbody><tr><th>Phishing</th><td>818</td><td>162</td></tr><tr><th>Legitimate</th><td>401</td><td>830</td></tr></tbody></table>}{study.repo==='medic'?<div className="actions"><a className="cta" href={paper} target="_blank" rel="noopener">Read full paper <ArrowUpRight/></a><a className="link" href={conference} target="_blank" rel="noopener">Verify acceptance <ArrowUpRight/></a></div>:<a className="link" href={github+'/'+study.repo+'/'+study.evidence}>Review evidence <ArrowRight/></a>}
+ {study.repo==='taskforge'&&<figure className="bench"><figcaption>Median jobs per second · three local runs of 1,000 jobs per configuration</figcaption>{[52.46,41.05,66.48].map((v,i)=><div key={v}><span>{[1,3,5][i]} {i?'workers':'worker'}</span><span className="bar" style={{width:v/80*100+'%'}}/><b>{v}</b></div>)}</figure>}
+ {study.repo==='taskforge'&&<p>Median p95 latency fell from 597 ms with one worker to 527 ms with three and 464 ms with five. These figures measure job creation to completion.</p>}
+ {study.repo==='sentinel'&&<p>Raising the cutoff from 0.50 to 0.55 prevented 16 false alarms but missed 16 more phishing cases. When identical feature patterns were kept together in five validation folds, recall ranged from 30.55% to 96.75%.</p>}
+ {study.repo==='sentinel'&&<table className="matrix"><caption>URL classifier · cutoff 0.50 · 2,211 held-out examples</caption><thead><tr><th>Actual</th><th>Flagged</th><th>Cleared</th></tr></thead><tbody><tr><th>Phishing</th><td>818</td><td>162</td></tr><tr><th>Legitimate</th><td>401</td><td>830</td></tr></tbody></table>}{study.repo==='medic'?<div className="actions"><a className="cta" href={paper} target="_blank" rel="noopener">Read full paper <ArrowUpRight/></a><a className="link" href={conference} target="_blank" rel="noopener">Verify acceptance <ArrowUpRight/></a></div>:<a className="link" href={github+'/'+study.repo+'/'+study.evidence}>Review evidence <ArrowRight/></a>}
  </article></dialog>
  </div></MotionConfig>
 }

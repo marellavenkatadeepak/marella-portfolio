@@ -40,7 +40,15 @@ test('navigation, diagrams, all case studies, résumé and theme',async({page},i
   await expect(dialog.locator('a[href*="github.com"]')).toHaveCount(0)
   await expect(dialog.getByRole('link',{name:'Verify acceptance'})).toHaveAttribute('href',/accepted-papers[.]html$/)
  }
- if(!p.photo) await expect(dialog.locator('img')).toHaveCount(0)
+ if(p.repo==='taskforge') await expect(dialog.locator('.bench')).toContainText('66.48')
+ if(p.repo==='cloudpulse'){
+  const video=dialog.locator('video')
+  await expect(video).toHaveAttribute('src',base+'/cloudpulse.mp4')
+  await expect(dialog.getByText('Read transcript')).toBeVisible()
+  await expect.poll(()=>video.evaluate(v=>(v as HTMLVideoElement).duration)).toBeCloseTo(60,0)
+  await video.evaluate(v=>(v as HTMLVideoElement).play())
+  await expect.poll(()=>video.evaluate(v=>(v as HTMLVideoElement).currentTime)).toBeGreaterThan(0)
+ } else if(!p.photo) await expect(dialog.locator('img')).toHaveCount(0)
  else await expect.poll(()=>dialog.locator('img').evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
  await dialog.locator('[role=button]').first().press('Enter')
  await expect(dialog.locator('.legend [aria-live]')).toHaveText(p.flow[3][1])
