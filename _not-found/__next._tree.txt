@@ -1,4 +1,4 @@
-:HL["/marella-portfolio/_next/static/css/e7f31b5f07e29f3d.css","style"]
+:HL["/marella-portfolio/_next/static/css/6fff81c15fb54e9a.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"XxEID0gIBmRLAe8Y0-DEb","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"LizbSz5aAYmoWLJRgXRkp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
